@@ -36,6 +36,10 @@ jobs:
           mkdir -p pr-comments
           echo "${{ github.event.number }}" > pr-comments/pr-number.txt
 
+      - name: Add review note
+        run: |
+          printf '%s\n' "Automated adapter check note." > pr-comments/review-note.md
+
       - name: Run changes files through test script
         env:
           LLAMA_DEBUG_MODE: "true"
